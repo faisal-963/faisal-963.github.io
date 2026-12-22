@@ -80,7 +80,7 @@ export const languages = {
             period: '2024 – present',
             place: 'Egypt, then remote from Syria',
             points: [
-                'Build and maintain a client company’s ERP, used by about 50 employees: HR and payroll, sales, accounting and inventory.',
+                'Build and maintain a client company’s ERP: HR and payroll, sales, accounting and inventory.',
                 'Batch-based stock with FIFO costing, connected to a hierarchical chart of accounts and automatic postings.',
                 'Secure REST APIs for Vue.js frontends, with tenant isolation and role-based permissions.',
                 'Payments with Stripe, QNB and e-wallets, real-time notifications, WhatsApp and SMS, and faster reports through better queries and indexes.',
@@ -166,7 +166,7 @@ export const languages = {
             period: '2024 – حتى الآن',
             place: 'مصر، ثم عن بُعد من سوريا',
             points: [
-                'بناء وصيانة نظام ERP لشركة عميلة يستخدمه نحو 50 موظفاً: الموارد البشرية والرواتب والمبيعات والمحاسبة والمخزون.',
+                'بناء وصيانة نظام ERP لشركة عميلة: الموارد البشرية والرواتب والمبيعات والمحاسبة والمخزون.',
                 'مخزون بالدفعات وتكلفة FIFO، مرتبط بشجرة حسابات هرمية وقيود تلقائية.',
                 'واجهات REST آمنة لتطبيقات Vue.js، مع عزل بيانات كل شركة وصلاحيات حسب الدور.',
                 'الدفع عبر Stripe وQNB والمحافظ الإلكترونية، وإشعارات فورية ورسائل واتساب وSMS، وتسريع التقارير بتحسين الاستعلامات والفهارس.',
