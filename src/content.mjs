@@ -13,12 +13,13 @@ export const site = {
 // Set `published` to true once the repository is public: until then no dead "Source code" link is shown.
 export const repos = {
     inventory: { name: 'inventory-accounting-api', published: true },
+    hr: { name: 'hr-payroll', published: true },
     crm: { name: 'sales-crm', published: true },
     cutting: { name: 'linear-cutting-optimizer', published: true },
 };
 
 // Width and height of src/images/<id>.jpg, so the page keeps the space free while a picture loads.
-export const shots = { inventory: [1286, 864], crm: [1280, 800], cutting: [1440, 1000] };
+export const shots = { inventory: [1286, 864], hr: [1280, 800], crm: [1280, 800], cutting: [1440, 1000] };
 
 export const languages = {
     en: {
@@ -28,6 +29,7 @@ export const languages = {
         description: 'Software engineer building ERP and business systems that are accurate, fast and easy to use: inventory, accounting, payroll, sales and production.',
         skip: 'Skip to content',
         other: { code: 'ar', label: 'العربية' },
+        theme: 'Switch between light and dark',
         nav: { work: 'Projects', experience: 'Experience', skills: 'Skills', contact: 'Contact' },
         hero: {
             name: 'Software Engineer | ERP & Business Systems',
@@ -37,7 +39,7 @@ export const languages = {
             cv: 'Download CV (PDF)',
         },
         bar: {
-            caption: 'Three projects, cut from one bar',
+            caption: 'Four projects, cut from one bar',
             offcut: 'Room for the next one',
         },
         work: {
@@ -53,6 +55,14 @@ export const languages = {
                     points: ['Exact cost of every issue, traceable to the original receipts', 'Four roles with hierarchical permissions, enforced on every route', 'Movements are never edited: mistakes are corrected with a new entry', 'Products are found as you type, just as quickly among thousands'],
                     stack: ['Laravel 13', 'Vue 3', 'Sanctum', 'MySQL', 'PHPUnit', 'Docker'],
                     alt: 'Stock movement screen: an issue of 15 units consumes two batches at different costs and shows the journal entry it posted.',
+                },
+                {
+                    id: 'hr', short: 'HR & Payroll', name: 'HR & Payroll',
+                    summary: 'Fingerprint files go in and payslips come out. In between: employees, documents, recruitment, shifts, leave, overtime and salary advances.',
+                    hard: 'A small mistake in attendance becomes a wrong salary. Every rule is a small calculation tested on its own, amounts are whole cents, and once a month is closed nothing it was built on can change.',
+                    points: ['Reads fingerprint files in different formats, and shows what is in them before saving', 'Night shifts, flexible hours and steps for lateness', 'Requests go to the right manager by themselves, following the structure', 'Employees see their own attendance, leave balance and PDF payslips'],
+                    stack: ['Laravel 13', 'Vue 3', 'Sanctum', 'mPDF', 'PHPUnit', 'Docker'],
+                    alt: 'Attendance of all employees in one month as a grid: present, late, absent and on leave.',
                 },
                 {
                     id: 'crm', short: 'Sales CRM', name: 'Sales CRM',
@@ -104,7 +114,7 @@ export const languages = {
             text: 'Have an ERP to build, or one that needs fixing? Write to me in English or Arabic.',
             email: 'Email', whatsapp: 'WhatsApp', linkedin: 'LinkedIn', github: 'GitHub', cv: 'CV (PDF)',
         },
-        footer: 'Built by hand: HTML and CSS, no framework, no tracking.',
+        footer: 'Built by hand: no framework, no tracking.',
     },
 
     ar: {
@@ -114,6 +124,7 @@ export const languages = {
         description: 'مهندس برمجيات يبني أنظمة ERP وأنظمة أعمال دقيقة وسريعة وسهلة الاستخدام: المخزون والمحاسبة والرواتب والمبيعات والإنتاج.',
         skip: 'انتقل إلى المحتوى',
         other: { code: 'en', label: 'English' },
+        theme: 'التبديل بين الوضع الفاتح والداكن',
         nav: { work: 'المشاريع', experience: 'الخبرة', skills: 'المهارات', contact: 'تواصل' },
         hero: {
             name: 'فيصل الأتاسي، مهندس برمجيات | أنظمة ERP والأعمال',
@@ -123,7 +134,7 @@ export const languages = {
             cv: 'تنزيل السيرة الذاتية (PDF)',
         },
         bar: {
-            caption: 'ثلاثة مشاريع من بروفيل واحد',
+            caption: 'أربعة مشاريع من بروفيل واحد',
             offcut: 'مكان للمشروع القادم',
         },
         work: {
@@ -139,6 +150,14 @@ export const languages = {
                     points: ['تكلفة دقيقة لكل عملية صرف يمكن تتبعها إلى فواتير الاستلام', 'أربعة أدوار بصلاحيات هرمية مطبّقة على كل مسار', 'الحركات لا تُعدَّل: يُصحَّح الخطأ بقيد جديد', 'البحث عن المنتج أثناء الكتابة، بالسرعة نفسها بين آلاف المنتجات'],
                     stack: ['Laravel 13', 'Vue 3', 'Sanctum', 'MySQL', 'PHPUnit', 'Docker'],
                     alt: 'شاشة حركات المخزون: صرف 15 وحدة من دفعتين بتكلفتين مختلفتين مع القيد المحاسبي الناتج.',
+                },
+                {
+                    id: 'hr', short: 'الموارد البشرية', name: 'الموارد البشرية والرواتب',
+                    summary: 'تدخل ملفات البصمة وتخرج قسائم الرواتب. وبينهما: الموظفون والوثائق والتوظيف والورديات والإجازات والعمل الإضافي والسلف.',
+                    hard: 'خطأ صغير في الدوام يصبح راتباً خاطئاً. لذلك كل قاعدة عملية حسابية صغيرة لها اختباراتها، والمبالغ محسوبة بأصغر وحدة نقدية، وبعد إغلاق الشهر لا يتغير شيء مما بُني عليه.',
+                    points: ['يقرأ ملفات البصمة بصيغ مختلفة، ويعرض محتواها قبل الحفظ', 'ورديات ليلية ودوام مرن وشرائح للتأخير', 'تصل الطلبات إلى المدير المناسب تلقائياً حسب الهيكل التنظيمي', 'يرى الموظف دوامه ورصيد إجازاته وقسائم راتبه بصيغة PDF'],
+                    stack: ['Laravel 13', 'Vue 3', 'Sanctum', 'mPDF', 'PHPUnit', 'Docker'],
+                    alt: 'دوام جميع الموظفين في شهر واحد على شكل شبكة: حاضر ومتأخر وغائب وفي إجازة.',
                 },
                 {
                     id: 'crm', short: 'إدارة المبيعات', name: 'إدارة المبيعات CRM',
@@ -190,6 +209,6 @@ export const languages = {
             text: 'لديك نظام ERP تريد بناءه، أو نظام يحتاج إلى إصلاح؟ راسلني بالعربية أو الإنكليزية.',
             email: 'البريد الإلكتروني', whatsapp: 'واتساب', linkedin: 'LinkedIn', github: 'GitHub', cv: 'السيرة الذاتية (PDF)',
         },
-        footer: 'مبني يدوياً: HTML وCSS دون إطار عمل ودون تتبّع.',
+        footer: 'مبني يدوياً دون إطار عمل ودون تتبّع.',
     },
 };

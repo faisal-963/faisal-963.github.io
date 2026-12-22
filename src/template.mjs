@@ -2,8 +2,33 @@ import { repos, shots, site } from './content.mjs';
 
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-/** The mark: an F cut from three bars, one per project colour. In the header it is the first letter of the name. */
+/** The mark: an F cut from three bars, in project colours. In the header it is the first letter of the name. */
 const mark = `<svg viewBox="0 0 40 48" aria-hidden="true"><rect width="11" height="48" fill="var(--a)"/><rect x="13" width="27" height="11" fill="var(--b)"/><rect x="13" y="19" width="18" height="11" fill="var(--c)"/></svg>`;
+
+const icon = (name, path) => `<svg class="${name}" viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+const moon = icon('moon', 'M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z');
+const sun = icon('sun', 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2');
+
+/** Light or dark: like the device until the visitor presses the button, which is then remembered. Runs in <head>, so nothing flashes. */
+const themeScript = `
+(() => {
+    const device = matchMedia('(prefers-color-scheme: dark)');
+    let chosen = null;
+    try { chosen = localStorage.getItem('theme'); } catch {}
+    const show = () => {
+        const theme = chosen ?? (device.matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name=theme-color]').content = theme === 'dark' ? '#0c1a16' : '#edf2ef';
+    };
+    window.switchTheme = () => {
+        chosen = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('theme', chosen); } catch {}
+        show();
+    };
+    device.addEventListener('change', show);
+    show();
+})();
+`;
 
 /** One complete page. `t` is a language from content.mjs, `root` the relative path back to the site root. */
 export function page(code, t, root) {
@@ -24,8 +49,8 @@ export function page(code, t, root) {
 <meta property="og:description" content="${esc(t.description)}">
 <meta property="og:url" content="${site.url}/${t.path}">
 <meta property="og:image" content="${site.url}/images/social.png">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#edf2ef">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1a16">
+<meta name="theme-color" content="#edf2ef">
+<script>${themeScript}</script>
 <link rel="icon" href="${root}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${root}style.css">
 </head>
@@ -38,6 +63,7 @@ export function page(code, t, root) {
         ${Object.entries(t.nav).map(([id, label]) => `<a href="#${id}">${esc(label)}</a>`).join('\n        ')}
     </nav>
     <a class="lang" href="${otherHref}" lang="${t.other.code}" hreflang="${t.other.code}">${esc(t.other.label)}</a>
+    <button class="theme" type="button" onclick="switchTheme()" aria-label="${esc(t.theme)}" title="${esc(t.theme)}">${moon}${sun}</button>
 </header>
 
 <main id="main">

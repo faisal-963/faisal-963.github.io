@@ -9,7 +9,7 @@
 
 /* The "one bar" identity shared with the projects: emerald acts, each project has its own colour. */
 :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --paper: #edf2ef;
     --panel: #ffffff;
     --ink: #10251f;
@@ -20,23 +20,26 @@
     --a: #0b6350; --on-a: #ffffff;
     --b: #7b2d55; --on-b: #ffffff;
     --c: #f0a51c; --on-c: #10251f;
+    --d: #2f6d9e; --on-d: #ffffff;
     --kerf: 4px;
     --ease: cubic-bezier(.2, .9, .2, 1);
 }
-@media (prefers-color-scheme: dark) {
-    :root {
-        --paper: #0c1a16;
-        --panel: #142721;
-        --ink: #e7f0ec;
-        --soft: #9db5ac;
-        --line: #2b463d;
-        --act: #4fc3a1;
-        --on-act: #08201a;
-        --a: #18796a;
-        --b: #a5457a;
-    }
+/* The script in the page's head sets data-theme. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0c1a16;
+    --panel: #142721;
+    --ink: #e7f0ec;
+    --soft: #9db5ac;
+    --line: #2b463d;
+    --act: #4fc3a1;
+    --on-act: #08201a;
+    --a: #18796a;
+    --b: #a5457a;
+    --d: #33739f;
 }
 .is-inventory { --p: var(--a); --on-p: var(--on-a); }
+.is-hr { --p: var(--d); --on-p: var(--on-d); }
 .is-crm { --p: var(--b); --on-p: var(--on-b); }
 .is-cutting { --p: var(--c); --on-p: var(--on-c); }
 .hatch { background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--soft) 26%, transparent) 0 6px, transparent 6px 12px); }
@@ -68,6 +71,11 @@ img { display: block; max-width: 100%; height: auto; }
 .mark:hover rect:nth-child(3) { transform: translateX(4px); }
 .top nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
 .top .lang { color: var(--act); font-weight: 600; }
+.theme { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-inline-start: -.75rem; padding: 0; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); color: var(--ink); cursor: pointer; }
+.theme:hover { border-color: var(--act); color: var(--act); }
+.theme svg { width: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* The picture is where the button leads. */
+[data-theme="dark"] .moon, :root:not([data-theme="dark"]) .sun { display: none; }
 
 /* Hero */
 .hero { padding-block: clamp(3rem, 9vw, 6.5rem) clamp(2.5rem, 6vw, 4rem); }
@@ -97,6 +105,7 @@ figcaption span { position: relative; padding-inline: .9rem; background: var(--p
     .piece:nth-child(2) { animation-delay: .09s; }
     .piece:nth-child(3) { animation-delay: .18s; }
     .piece:nth-child(4) { animation-delay: .27s; }
+    .piece:nth-child(5) { animation-delay: .36s; }
     @keyframes settle { from { transform: translateY(-14px); } } /* movement only: the pieces are never hidden */
 }
 
@@ -148,7 +157,7 @@ dd { color: var(--soft); overflow-wrap: anywhere; }
 }
 /* On a phone the bar stands upright: labels stay readable */
 @media (max-width: 40rem) {
-    .stock { flex-direction: column; height: 17rem; }
+    .stock { flex-direction: column; height: 21rem; }
     .piece { border-radius: 0; }
     .piece:first-child { border-radius: 4px 4px 0 0; }
     .piece:last-child { border-radius: 0 0 4px 4px; }
@@ -156,5 +165,5 @@ dd { color: var(--soft); overflow-wrap: anywhere; }
     .top nav { order: 3; width: 100%; justify-content: space-between; gap: .25rem .75rem; }
 }
 @media print {
-    .top nav, .lang, .actions, .bar { display: none; }
+    .top nav, .lang, .theme, .actions, .bar { display: none; }
 }
