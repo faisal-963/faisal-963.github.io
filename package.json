@@ -1,0 +1,8 @@
+{
+    "name": "faisal-963.github.io",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "build": "node build.mjs"
+    }
+}
