@@ -7,7 +7,7 @@ export const site = {
     github: 'https://github.com/faisal-963',
     whatsapp: '963980979521',
     phone: '+963 980 979 521',
-    cv: 'Faisal_Al-Atasi_Backend_Developer_CV.pdf',
+    cv: 'Faisal_Al-Atasi_Software_Engineer_CV.pdf',
 };
 
 // Set `published` to true once the repository is public: until then no dead "Source code" link is shown.
@@ -24,15 +24,15 @@ export const languages = {
     en: {
         dir: 'ltr',
         path: '',
-        title: 'Faisal Al-Atasi, backend engineer',
-        description: 'Backend engineer building business systems that are accurate, fast and easy to use: inventory, accounting, payroll, sales and production.',
+        title: 'Faisal Al-Atasi | Software Engineer, ERP & Business Systems',
+        description: 'Software engineer building ERP and business systems that are accurate, fast and easy to use: inventory, accounting, payroll, sales and production.',
         skip: 'Skip to content',
         other: { code: 'ar', label: 'العربية' },
         nav: { work: 'Projects', experience: 'Experience', skills: 'Skills', contact: 'Contact' },
         hero: {
-            name: 'Faisal Al-Atasi',
+            name: 'Software Engineer | ERP & Business Systems',
             headline: 'Business systems that are accurate, fast and easy to use.',
-            intro: 'I am a backend engineer who builds ERP software with Laravel: stock, accounting, payroll, sales and production planning. People work in these systems all day, so I keep every task short, every page quick and every number right.',
+            intro: 'I am a software engineer who builds ERP and business systems: stock, accounting, payroll, sales and production planning. People work in these systems all day, so I keep every task short, every page quick and every number right.',
             email: 'Email me',
             cv: 'Download CV (PDF)',
         },
@@ -110,15 +110,15 @@ export const languages = {
     ar: {
         dir: 'rtl',
         path: 'ar/',
-        title: 'فيصل الأتاسي، مهندس برمجيات',
-        description: 'مهندس برمجيات يبني أنظمة أعمال دقيقة وسريعة وسهلة الاستخدام: المخزون والمحاسبة والرواتب والمبيعات والإنتاج.',
+        title: 'فيصل الأتاسي | مهندس برمجيات، أنظمة ERP والأعمال',
+        description: 'مهندس برمجيات يبني أنظمة ERP وأنظمة أعمال دقيقة وسريعة وسهلة الاستخدام: المخزون والمحاسبة والرواتب والمبيعات والإنتاج.',
         skip: 'انتقل إلى المحتوى',
         other: { code: 'en', label: 'English' },
         nav: { work: 'المشاريع', experience: 'الخبرة', skills: 'المهارات', contact: 'تواصل' },
         hero: {
-            name: 'فيصل الأتاسي',
+            name: 'فيصل الأتاسي، مهندس برمجيات | أنظمة ERP والأعمال',
             headline: 'أنظمة أعمال دقيقة وسريعة، سهلة على من يستخدمها.',
-            intro: 'أنا مهندس برمجيات أبني أنظمة ERP باستخدام Laravel: المخزون والمحاسبة والرواتب والمبيعات وتخطيط الإنتاج. يعمل الناس على هذه الأنظمة طوال يومهم، لذلك أحرص على أن تكون كل مهمة قصيرة، وكل صفحة سريعة، وكل رقم صحيحاً.',
+            intro: 'أنا مهندس برمجيات أبني أنظمة ERP وأنظمة الأعمال: المخزون والمحاسبة والرواتب والمبيعات وتخطيط الإنتاج. يعمل الناس على هذه الأنظمة طوال يومهم، لذلك أحرص على أن تكون كل مهمة قصيرة، وكل صفحة سريعة، وكل رقم صحيحاً.',
             email: 'راسلني',
             cv: 'تنزيل السيرة الذاتية (PDF)',
         },
